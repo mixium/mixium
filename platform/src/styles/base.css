@@ -1,0 +1,136 @@
+/*
+ * Base da plataforma. Tudo é escopado em .mx-app para que nenhuma regra
+ * global vaze para ferramentas de terceiros. Não uso seletores de elemento
+ * (body, h1, button...) fora deste escopo.
+ */
+
+.mx-app {
+  min-height: 100vh;
+  background: var(--mx-bg);
+  color: var(--mx-text);
+  font-family: var(--mx-font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+:where(.mx-app) *,
+:where(.mx-app) *::before,
+:where(.mx-app) *::after {
+  box-sizing: border-box;
+}
+
+:where(.mx-app) :is(h1, h2, h3, p, ul, ol, figure) {
+  margin: 0;
+}
+
+:where(.mx-app) :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+:where(.mx-app) :is(h1, h2, h3) {
+  font-family: var(--mx-font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+:where(.mx-app) a {
+  color: inherit;
+}
+
+:where(.mx-app) :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(.mx-app) :focus-visible {
+  outline: 3px solid var(--mx-accent-2);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.mx-skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 300;
+  padding: 10px 16px;
+  background: var(--mx-brand);
+  color: var(--mx-brand-ink);
+  border-radius: var(--mx-radius-sm);
+  transition: top 0.2s ease;
+}
+
+.mx-skip:focus {
+  top: 12px;
+}
+
+.mx-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mx-shell {
+  width: 100%;
+  max-width: var(--mx-shell);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+.mx-page {
+  padding-block: clamp(40px, 7vw, 96px);
+}
+
+.mx-page__title {
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  max-width: 20ch;
+}
+
+.mx-page__lead {
+  margin-top: 18px;
+  max-width: 62ch;
+  font-size: 1.125rem;
+  color: var(--mx-text-soft);
+}
+
+.mx-prose {
+  max-width: 68ch;
+}
+
+.mx-prose p + p {
+  margin-top: 1em;
+}
+
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-app *,
+  .mx-app *::before,
+  .mx-app *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
