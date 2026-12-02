@@ -21,6 +21,7 @@ export default function HomePage() {
                 O Mixium surgiu de necessidades reais do ensino do concreto: reunir, em um único
                 ambiente, as ferramentas que estudantes, docentes e profissionais usam no dia a dia.
               </p>
+
             </div>
             <Link href="/sobre" className="mx-btn mx-btn--ghost">
               Conhecer o projeto

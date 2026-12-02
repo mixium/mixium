@@ -12,13 +12,13 @@ Supabase + GSAP/ScrollTrigger**.
 
 ```bash
 cd platform
-cp .env.example .env.local   # preencha as variáveis do Supabase
-npm install
+cp .env.example .env.local   # preencha as variáveis do Supabase 
+npm install                  # se não estiver com a pasta node modules aparecendo dentro da pasta platform
 npm run dev                  # http://localhost:3000
 ```
 
 Sem variáveis do Supabase o site sobe normalmente (páginas públicas, catálogo
-vazio); apenas login e perfil ficam indisponíveis.
+vazio); apenas login, ferramentas específicas (como a calculadora de ipt do enrico) e perfil ficam indisponíveis.
 
 ## Banco de dados (Supabase compartilhado)
 
@@ -96,7 +96,7 @@ platform/
 
 ## Design
 
-Paleta derivada do CEPIN-CIS (verde `#07240f` sobre cinza-azulado `#e1e9eb`, tema
+Paleta derivada do CEPIN-CIS, só copiei e colei (cores: verde `#07240f` sobre cinza-azulado `#e1e9eb`, tema
 escuro `#0b110d` / `#85bf9a`), com tema alternável salvo em `localStorage`
 (`mixium-theme`). Tipografia: Aldrich (títulos) e Chivo (texto). O hero é uma
 seção transversal de concreto em SVG animada com GSAP; o fluxo "Do material ao
@@ -104,9 +104,9 @@ laudo" usa ScrollTrigger com pin. Movimento reduzido é respeitado.
 
 ## Deploy (Railway)
 
-Criar um **serviço novo** apontando para este repositório com *Root Directory*
+Crie um **serviço novo** apontando para este repositório com *Root Directory*
 `platform/`. Não reutilize nem edite o `railway.toml` da raiz (é da ferramenta
-do Enrico). Variáveis: as quatro de `.env.example`.
+do Enrico para linkar no railway já existente). Variáveis: as quatro de `.env.example`.
 
 ## Próximos passos
 
