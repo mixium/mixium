@@ -10,7 +10,13 @@ const initialModule: ModuleSummary = {
   descricao: "Calcula traço unitário e consumos de materiais por metro cúbico.",
 };
 
-export function ModuleCatalog() {
+export function ModuleCatalog({
+  limit,
+  showApiWarning = true,
+}: {
+  limit?: number;
+  showApiWarning?: boolean;
+}) {
   const [modules, setModules] = useState<ModuleSummary[]>([initialModule]);
   const [apiWarning, setApiWarning] = useState("");
 
@@ -33,23 +39,26 @@ export function ModuleCatalog() {
     return () => { active = false; };
   }, []);
 
+  const visibleModules = limit ? modules.slice(0, limit) : modules;
+
   return (
-    <section aria-labelledby="mx-modules-title" style={{ marginTop: 48 }}>
-      <h2 className="mx-section__title" id="mx-modules-title">Módulos de cálculo</h2>
-      <p className="mx-page__lead">Calculadoras integradas ao Mixium.</p>
-      {apiWarning && <p className="mx-notice mx-notice--info" role="status">{apiWarning}</p>}
-      <ul className="mx-module-cards">
-        {modules.map((module) => (
-          <li key={module.id}>
-            <Link href={`/modulos/${module.id}`} className="mx-module-card">
-              <span className="mx-module-card__tag">Módulo</span>
-              <span className="mx-module-card__name">{module.nome}</span>
-              <span className="mx-module-card__summary">{module.descricao}</span>
-              <span className="mx-module-card__action">Abrir calculadora →</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <>
+      {showApiWarning && apiWarning && (
+        <p className="mx-notice mx-notice--info" role="status">{apiWarning}</p>
+      )}
+      {visibleModules.length > 0 && (
+        <ul className="mx-tool-list" aria-label="Calculadoras">
+          {visibleModules.map((module) => (
+            <li key={module.id}>
+              <Link href={`/modulos/${module.id}`} className="mx-tool-row">
+                <span className="mx-tool-row__name">{module.nome}</span>
+                <span className="mx-tool-row__summary">{module.descricao}</span>
+                <span className="mx-tool-row__tag">Calculadora</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   );
 }

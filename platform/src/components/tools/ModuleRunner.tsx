@@ -78,7 +78,7 @@ export function ModuleRunner({ moduleId }: { moduleId: string }) {
       {schema && (
         <>
           <header style={{ margin: "24px 0 32px" }}>
-            <span className="mx-eyebrow">Módulo de cálculo</span>
+            <span className="mx-eyebrow">Calculadora</span>
             <h1 className="mx-page__title">{schema.nome}</h1>
             <p className="mx-page__lead">{schema.descricao}</p>
           </header>

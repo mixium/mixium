@@ -15,7 +15,7 @@ export default async function ToolsPage() {
     <div className="mx-shell mx-page">
       <h1 className="mx-page__title">Ferramentas</h1>
       <p className="mx-page__lead">
-        Escolha uma ferramenta publicada ou abra um módulo de cálculo integrado.
+        Escolha uma ferramenta para abrir.
       </p>
 
       <div style={{ marginTop: 40 }}>

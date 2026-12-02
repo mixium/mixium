@@ -28,12 +28,7 @@ export function ToolCatalog({ tools }: { tools: Tool[] }) {
   }, [tools, query, category]);
 
   if (tools.length === 0) {
-    return (
-      <div className="mx-empty">
-        <strong>Nenhuma ferramenta publicada ainda.</strong>
-        As ferramentas aparecem aqui assim que forem publicadas na plataforma.
-      </div>
-    );
+    return null;
   }
 
   return (

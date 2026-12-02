@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ModuleRunner } from "@/components/tools/ModuleRunner";
 
 export const metadata: Metadata = {
-  title: "Módulo de cálculo",
+  title: "Calculadora",
   description: "Calculadora modular do Mixium.",
 };
 

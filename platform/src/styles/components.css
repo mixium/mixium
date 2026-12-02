@@ -617,46 +617,6 @@ html[data-theme="dark"] .mx-theme-toggle .mx-theme-toggle__moon {
   flex: 1 1 260px;
 }
 
-.mx-module-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-  gap: 16px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.mx-module-card {
-  display: grid;
-  gap: 10px;
-  height: 100%;
-  padding: 22px;
-  border: 1px solid var(--mx-border-strong);
-  border-radius: var(--mx-radius-md);
-  background: var(--mx-surface);
-  color: var(--mx-text);
-  text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
-}
-
-.mx-module-card:hover {
-  border-color: var(--mx-accent);
-  background: var(--mx-surface-2);
-  transform: translateY(-2px);
-}
-
-.mx-module-card__tag {
-  color: var(--mx-accent);
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-}
-
-.mx-module-card__name { font-family: var(--mx-font-display); font-size: 1.25rem; }
-.mx-module-card__summary { color: var(--mx-text-soft); }
-.mx-module-card__action { margin-top: 8px; font-weight: 700; }
-
 /* ===== PÁGINA DE FERRAMENTA ===== */
 .mx-toolframe {
   overflow: hidden;
